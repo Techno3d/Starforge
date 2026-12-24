@@ -20,21 +20,19 @@ public class Starforge {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public Starforge(IEventBus modEventBus, ModContainer modContainer) {
+        modEventBus.addListener(this::commonSetup);
         // Register the Deferred Register to the mod event bus so blocks get registered
         BlockRegistry.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered
         ItemRegistry.register(modEventBus);
-        // Register the Deferred Register to the mod event bus so tabs get registered
-        ItemRegistry.register(modEventBus);
 
         // Used to make sure SubscribeEvent annotated methods fire
-        NeoForge.EVENT_BUS.register(this);
+        // NeoForge.EVENT_BUS.register(this);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
 
-    @SubscribeEvent
     private void commonSetup(FMLCommonSetupEvent event) {
         // Some common setup code
         LOGGER.info("Initializing Starforge probs");

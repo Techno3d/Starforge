@@ -1,6 +1,11 @@
 package com.github.techno3d.starforge.registry;
 
+import java.util.HashMap;
+
 import com.github.techno3d.starforge.Starforge;
+import com.github.techno3d.starforge.gems.GemItem;
+import com.github.techno3d.starforge.gems.Gems;
+import com.github.techno3d.starforge.gems.InfusedGemItem;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -18,14 +23,12 @@ public class ItemRegistry {
     // Used to registar a tab in the creative menu
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Starforge.MODID);
 
-    // Creates a new item with the id "starforge:example_id"
-    public static final DeferredItem<Item> RUBY = ITEMS.registerSimpleItem(
-        "ruby", 
-        new Item.Properties()
-    );
-
     // Creates a new BlockItem with the id "starforge:example_block"
     public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("example_block", BlockRegistry.EXAMPLE_BLOCK);
+
+    public static final DeferredItem<GemItem> RUBY = ITEMS.registerItem(Gems.RUBY.regularName(), (props) -> new GemItem(props, Gems.RUBY), Gems.RUBY.itemProps());
+    public static final DeferredItem<InfusedGemItem> INFUSED_RUBY = ITEMS.registerItem(Gems.RUBY.infusedName(), (props) -> new InfusedGemItem(props, Gems.RUBY), Gems.RUBY.itemProps());
+    public static final DeferredItem<BlockItem> RUBY_ORE = ITEMS.registerSimpleBlockItem(BlockRegistry.RUBY_ORE);
 
     // Creates a creative tab with the id "starforge:example_tab"
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("starforge", () -> CreativeModeTab.builder()
@@ -33,6 +36,8 @@ public class ItemRegistry {
             .icon(() -> RUBY.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(RUBY.get()); // Add the example item to the tab. For your own tabs, this method is preferred over the event
+                output.accept(INFUSED_RUBY.get());
+                output.accept(RUBY_ORE.get());
             }).build()
         );
 
