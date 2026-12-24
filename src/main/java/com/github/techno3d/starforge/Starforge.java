@@ -1,5 +1,11 @@
 package com.github.techno3d.starforge;
 
+import com.github.techno3d.starforge.blocks.InfusingTableBlock;
+import com.github.techno3d.starforge.menus.InfusingTableMenu;
+import com.github.techno3d.starforge.screens.InfusingTableScreen;
+
+import java.util.function.Supplier;
+
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -7,7 +13,9 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -26,6 +34,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraft.client.Minecraft;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
@@ -48,8 +57,19 @@ public class Starforge {
     // Create a Deferred Register to hold CreativeModeTabs which will all be registered under the "starforge" namespace
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
+    public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, MODID);
+
+    // create a new menu?
+    public static final Supplier<MenuType<InfusingTableMenu>> InfusingTableSuplier = MENUS.register("infusing_table", () -> new MenuType<InfusingTableMenu>(InfusingTableMenu::new, FeatureFlags.DEFAULT_FLAGS));
+
     // Creates a new Block with the id "starforge:example_block", combining the namespace and path
     public static final DeferredBlock<Block> EXAMPLE_BLOCK = BLOCKS.registerSimpleBlock("example_block", BlockBehaviour.Properties.of().mapColor(MapColor.STONE));
+
+    public static final DeferredBlock<InfusingTableBlock> INFUSING_TABLE = BLOCKS.register(
+            "infusing_table", () -> new InfusingTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)));
+
+    public static final DeferredItem<BlockItem> INFUSING_TABLE_ITEM = ITEMS.registerSimpleBlockItem("infusing_table", INFUSING_TABLE);
+
     // Creates a new BlockItem with the id "starforge:example_block", combining the namespace and path
     public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("example_block", EXAMPLE_BLOCK);
 
@@ -78,6 +98,7 @@ public class Starforge {
         ITEMS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);
+        MENUS.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.
@@ -127,5 +148,11 @@ public class Starforge {
             LOGGER.info("HELLO FROM CLIENT SETUP");
             LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
         }
+        @SubscribeEvent
+        public static void registerMenuScreen(RegisterMenuScreensEvent rmse) {
+            rmse.register(InfusingTableSuplier.get(), InfusingTableScreen::new);
+        }
     }
+
+    
 }
