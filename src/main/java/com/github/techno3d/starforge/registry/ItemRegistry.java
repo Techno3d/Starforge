@@ -1,0 +1,43 @@
+package com.github.techno3d.starforge.registry;
+
+import com.github.techno3d.starforge.Starforge;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class ItemRegistry {
+    // Used to register items
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Starforge.MODID);
+    // Used to registar a tab in the creative menu
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Starforge.MODID);
+
+    // Creates a new item with the id "starforge:example_id"
+    public static final DeferredItem<Item> RUBY = ITEMS.registerSimpleItem(
+        "ruby", 
+        new Item.Properties()
+    );
+
+    // Creates a new BlockItem with the id "starforge:example_block"
+    public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("example_block", BlockRegistry.EXAMPLE_BLOCK);
+
+    // Creates a creative tab with the id "starforge:example_tab"
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("starforge", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.starforge")) //The language key for the title of your CreativeModeTab
+            .icon(() -> RUBY.get().getDefaultInstance())
+            .displayItems((parameters, output) -> {
+                output.accept(RUBY.get()); // Add the example item to the tab. For your own tabs, this method is preferred over the event
+            }).build()
+        );
+
+    public static void register(IEventBus bus) {
+        ITEMS.register(bus);
+        CREATIVE_MODE_TABS.register(bus);
+    }
+}
