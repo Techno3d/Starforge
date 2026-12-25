@@ -2,17 +2,16 @@ package com.github.techno3d.starforge;
 
 import org.slf4j.Logger;
 
+import com.github.techno3d.starforge.data.DataGen;
 import com.github.techno3d.starforge.registry.BlockRegistry;
 import com.github.techno3d.starforge.registry.ItemRegistry;
 import com.mojang.logging.LogUtils;
 
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(Starforge.MODID)
 public class Starforge {
@@ -21,6 +20,7 @@ public class Starforge {
 
     public Starforge(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
+        modEventBus.register(DataGen.class);
         // Register the Deferred Register to the mod event bus so blocks get registered
         BlockRegistry.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered

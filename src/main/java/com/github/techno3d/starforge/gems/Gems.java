@@ -1,6 +1,5 @@
 package com.github.techno3d.starforge.gems;
 
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 
@@ -14,7 +13,7 @@ import net.minecraft.world.item.Rarity;
  * @param oreTags The block tags for the ore block to be registered. Will be ignored if oreBlockName is null
  */
 public enum Gems {
-    RUBY("ruby", "infused_ruby", Rarity.UNCOMMON, new Item.Properties(), null);
+    RUBY("ruby", "infused_ruby", Rarity.UNCOMMON, new Item.Properties(), "ruby_ore");
 
     private final String name;
     private final String infusedName;
