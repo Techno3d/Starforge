@@ -10,12 +10,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-@EventBusSubscriber(modid = Starforge.MODID)
 public class MenuRegistry {
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, Starforge.MODID);
 
@@ -24,9 +21,9 @@ public class MenuRegistry {
 
     public static void register(IEventBus bus) {
         MENUS.register(bus);
+        bus.addListener(MenuRegistry::registerMenuScreen);
     }
 
-    @SubscribeEvent
     public static void registerMenuScreen(RegisterMenuScreensEvent rmse) {
         rmse.register(InfusingTableSuplier.get(), InfusingTableScreen::new);
     }

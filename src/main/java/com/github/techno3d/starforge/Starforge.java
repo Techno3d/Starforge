@@ -4,7 +4,9 @@ import org.slf4j.Logger;
 
 import com.github.techno3d.starforge.data.DataGen;
 import com.github.techno3d.starforge.registry.BlockRegistry;
+import com.github.techno3d.starforge.registry.ComponentsRegistry;
 import com.github.techno3d.starforge.registry.ItemRegistry;
+import com.github.techno3d.starforge.registry.MenuRegistry;
 import com.mojang.logging.LogUtils;
 
 import net.neoforged.bus.api.IEventBus;
@@ -25,6 +27,8 @@ public class Starforge {
         BlockRegistry.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered
         ItemRegistry.register(modEventBus);
+        ComponentsRegistry.register(modEventBus);
+        MenuRegistry.register(modEventBus);
 
         // Used to make sure SubscribeEvent annotated methods fire
         // NeoForge.EVENT_BUS.register(this);
