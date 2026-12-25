@@ -2,6 +2,7 @@ package com.github.techno3d.starforge.menus;
 
 import com.github.techno3d.starforge.Starforge;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -65,6 +66,23 @@ public class InfusingTableMenu extends AbstractContainerMenu {
     }
 
     
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (id != 0) return  false;
+        if (gemSlot.isEmpty()) return false;
+        ItemStack gem = gemSlot.getItem(0);
+        int currentLevel = gem.getOrDefault(Starforge.INFUSION_LEVEL.get(), 0);
+        int calcCost = currentLevel + 1;
+        if (player.experienceLevel < calcCost) return false;
+        gem.set(Starforge.INFUSION_LEVEL.get(), currentLevel + 1);
+        gem.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+
+
+        player.giveExperienceLevels(-calcCost);
+        return true;
+    }
+
+    
     
 }
  class GemSlot extends  Slot {
@@ -77,6 +95,12 @@ public class InfusingTableMenu extends AbstractContainerMenu {
     @Override
     public boolean mayPlace(ItemStack stack) {
         return stack.is(Tags.Items.GEMS);
+    }
+
+    @Override
+    public int getMaxStackSize() {
+        // TODO Auto-generated method stub
+        return 1;
     }
     
 

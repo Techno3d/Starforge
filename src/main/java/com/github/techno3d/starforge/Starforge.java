@@ -9,10 +9,13 @@ import java.util.function.Supplier;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
+import com.mojang.serialization.Codec;
 
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.inventory.MenuType;
@@ -59,9 +62,11 @@ public class Starforge {
 
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, MODID);
 
+    public static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(MODID);
     // create a new menu?
     public static final Supplier<MenuType<InfusingTableMenu>> InfusingTableSuplier = MENUS.register("infusing_table", () -> new MenuType<InfusingTableMenu>(InfusingTableMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
+    
     // Creates a new Block with the id "starforge:example_block", combining the namespace and path
     public static final DeferredBlock<Block> EXAMPLE_BLOCK = BLOCKS.registerSimpleBlock("example_block", BlockBehaviour.Properties.of().mapColor(MapColor.STONE));
 
@@ -69,6 +74,8 @@ public class Starforge {
             "infusing_table", () -> new InfusingTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)));
 
     public static final DeferredItem<BlockItem> INFUSING_TABLE_ITEM = ITEMS.registerSimpleBlockItem("infusing_table", INFUSING_TABLE);
+
+    public static final Supplier<DataComponentType<Integer>> INFUSION_LEVEL = COMPONENTS.registerComponentType("infusion_level", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
     // Creates a new BlockItem with the id "starforge:example_block", combining the namespace and path
     public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("example_block", EXAMPLE_BLOCK);
@@ -99,6 +106,7 @@ public class Starforge {
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);
         MENUS.register(modEventBus);
+        COMPONENTS.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.
