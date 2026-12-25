@@ -27,6 +27,8 @@ public class ItemRegistry {
     // Creates a new BlockItem with the id "starforge:example_block"
     public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("example_block", BlockRegistry.EXAMPLE_BLOCK);
 
+    public static final DeferredItem<BlockItem> INFUSING_TABLE_ITEM = ITEMS.registerSimpleBlockItem("infusing_table", BlockRegistry.INFUSING_TABLE);
+
     // Creates a creative tab with the id "starforge:example_tab"
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("starforge", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.starforge")) //The language key for the title of your CreativeModeTab
