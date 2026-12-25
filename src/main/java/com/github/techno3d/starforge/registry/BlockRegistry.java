@@ -1,6 +1,7 @@
 package com.github.techno3d.starforge.registry;
 
 import com.github.techno3d.starforge.Starforge;
+import com.github.techno3d.starforge.blocks.InfusingTableBlock;
 import com.github.techno3d.starforge.gems.Gems;
 
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -21,6 +22,10 @@ public class BlockRegistry {
         "example_block",
         BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
     );
+
+    public static final DeferredBlock<InfusingTableBlock> INFUSING_TABLE = BLOCKS.register(
+            "infusing_table", () -> new InfusingTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)));
+
 
     public static void register(IEventBus bus) {
         BLOCKS.register(bus);

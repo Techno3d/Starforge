@@ -1,6 +1,5 @@
 package com.github.techno3d.starforge.registry;
 
-import java.util.HashMap;
 
 import com.github.techno3d.starforge.Starforge;
 import com.github.techno3d.starforge.gems.GemItem;
@@ -28,6 +27,8 @@ public class ItemRegistry {
     public static final DeferredItem<GemItem> RUBY = ITEMS.registerItem(Gems.RUBY.regularName(), (props) -> new GemItem(props, Gems.RUBY), Gems.RUBY.itemProps());
     public static final DeferredItem<InfusedGemItem> INFUSED_RUBY = ITEMS.registerItem(Gems.RUBY.infusedName(), (props) -> new InfusedGemItem(props, Gems.RUBY), Gems.RUBY.itemProps());
     public static final DeferredItem<BlockItem> RUBY_ORE = ITEMS.registerSimpleBlockItem(BlockRegistry.RUBY_ORE);
+
+    public static final DeferredItem<BlockItem> INFUSING_TABLE_ITEM = ITEMS.registerSimpleBlockItem("infusing_table", BlockRegistry.INFUSING_TABLE);
 
     // Creates a creative tab with the id "starforge:example_tab"
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("starforge", () -> CreativeModeTab.builder()
