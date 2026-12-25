@@ -1,6 +1,8 @@
 package com.github.techno3d.starforge.menus;
 
-import com.github.techno3d.starforge.Starforge;
+import com.github.techno3d.starforge.registry.BlockRegistry;
+import com.github.techno3d.starforge.registry.ComponentRegistry;
+import com.github.techno3d.starforge.registry.MenuRegistry;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.Container;
@@ -18,7 +20,7 @@ public class InfusingTableMenu extends AbstractContainerMenu {
     ContainerLevelAccess cla;
 
     public InfusingTableMenu(int id, Inventory playerInventory, ContainerLevelAccess access) {
-        super(Starforge.InfusingTableSuplier.get(), id);
+        super(MenuRegistry.INFUSING_TABLE.get(), id);
         cla = access;
         addSlot(new GemSlot(gemSlot, 0, 80, 35));
         // this is cursed
@@ -52,7 +54,7 @@ public class InfusingTableMenu extends AbstractContainerMenu {
     @Override
     public boolean stillValid(Player arg0) {
         // TODO Auto-generated method stub
-        return super.stillValid(cla, arg0, Starforge.INFUSING_TABLE.get());
+        return super.stillValid(cla, arg0, BlockRegistry.INFUSING_TABLE.get());
     }
 
     @Override
@@ -71,10 +73,10 @@ public class InfusingTableMenu extends AbstractContainerMenu {
         if (id != 0) return  false;
         if (gemSlot.isEmpty()) return false;
         ItemStack gem = gemSlot.getItem(0);
-        int currentLevel = gem.getOrDefault(Starforge.INFUSION_LEVEL.get(), 0);
+        int currentLevel = gem.getOrDefault(ComponentRegistry.INFUSION_LEVEL.get(), 0);
         int calcCost = currentLevel + 1;
         if (player.experienceLevel < calcCost) return false;
-        gem.set(Starforge.INFUSION_LEVEL.get(), currentLevel + 1);
+        gem.set(ComponentRegistry.INFUSION_LEVEL.get(), currentLevel + 1);
         gem.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
 
 
