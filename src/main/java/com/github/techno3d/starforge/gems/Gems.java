@@ -2,10 +2,11 @@ package com.github.techno3d.starforge.gems;
 
 import javax.annotation.Nullable;
 
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -19,24 +20,33 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * @param oreTags The block tags for the ore block to be registered. Will be ignored if oreBlockName is null
  */
 public enum Gems {
-    RUBY("ruby", "infused_ruby", Rarity.UNCOMMON, new Item.Properties(), "ruby_ore"),
-    DIAMOND("minecraft:diamond", "infused_diamond", Rarity.UNCOMMON, new Item.Properties(), null);
+    RUBY("ruby", "infused_ruby", Rarity.UNCOMMON, new Item.Properties(), "ruby_ore", Enchantments.SHARPNESS, Enchantments.EFFICIENCY),
+    // Diamond is special in that we want it to apply 2 random enchants
+    DIAMOND("minecraft:diamond", "infused_diamond", Rarity.UNCOMMON, new Item.Properties(), null, (ResourceKey<Enchantment>[])null);
 
     private final String name;
     private final String infusedName;
     private final Rarity rarity;
     private final Item.Properties itemProps;
     private final String oreBlockName;
+    private final ResourceKey<Enchantment>[] enchants;
     private DeferredItem<InfusedGemItem> itemRef;
 
-    // `Name` and `oreBlockName` can be `null`
-    Gems(String name, String infusedName, Rarity rarity, Item.Properties props, @Nullable String oreBlockName) {
+    @SafeVarargs
+    Gems(String name, String infusedName, Rarity rarity, Item.Properties props, @Nullable String oreBlockName, ResourceKey<Enchantment>... enchants) {
         this.name = name;
         this.infusedName = infusedName;
         this.rarity = rarity;
         this.itemProps = props;
         this.oreBlockName = oreBlockName;
+        this.enchants = enchants;
     }
+
+    @SafeVarargs
+    Gems(String name, String infusedName, Rarity rarity, Item.Properties props, ResourceKey<Enchantment>... enchants) {
+        this(name, infusedName, rarity, props, null, enchants);
+    }
+    
     
     public String regularName() { 
         return name; 
@@ -56,6 +66,10 @@ public enum Gems {
 
     public String oreBlockName() {
         return oreBlockName;
+    }
+
+    public ResourceKey<Enchantment>[] possibleEnchants() {
+        return enchants;
     }
 
     public DeferredItem<InfusedGemItem> getInfusedGem() {

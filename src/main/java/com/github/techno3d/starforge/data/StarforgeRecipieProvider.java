@@ -12,6 +12,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.enchantment.Enchantments;
 
 public class StarforgeRecipieProvider extends RecipeProvider {
     public StarforgeRecipieProvider(PackOutput output, CompletableFuture<Provider> registries) {
@@ -21,8 +22,14 @@ public class StarforgeRecipieProvider extends RecipeProvider {
     @Override
     protected void buildRecipes(RecipeOutput output) {
         // Add your recipes here.
-        new InfusedGemSmithingBuilder(Ingredient.of(Items.AIR), Ingredient.of(Items.DIAMOND_SWORD), ItemRegistry.INFUSED_RUBY.get(), RecipeCategory.COMBAT)
+        new InfusedGemSmithingBuilder(Ingredient.of(Items.DIAMOND_SWORD), ItemRegistry.INFUSED_RUBY.get(), RecipeCategory.COMBAT)
             .unlocks("has_ruby", has(ItemRegistry.RUBY))
-            .save(output, Starforge.MODID + ":ruby_upgrade");
+            .save(output, Starforge.MODID + ":ruby_upgrade_sword");
+        new InfusedGemSmithingBuilder(Ingredient.of(Items.DIAMOND_AXE), ItemRegistry.INFUSED_RUBY.get(), RecipeCategory.COMBAT)
+            .unlocks("has_ruby", has(ItemRegistry.RUBY))
+            .save(output, Starforge.MODID + ":ruby_upgrade_axe");
+        new InfusedGemSmithingBuilder(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(Items.DIAMOND_AXE), ItemRegistry.INFUSED_RUBY.get(), Enchantments.SHARPNESS, RecipeCategory.COMBAT)
+            .unlocks("has_ruby", has(ItemRegistry.RUBY))
+            .save(output, Starforge.MODID + ":ruby_upgrade_axe_sharpness");
     }
 }

@@ -23,8 +23,8 @@ public class BlockRegistry {
         BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
     );
 
-    public static final DeferredBlock<InfusingTableBlock> INFUSING_TABLE = BLOCKS.register(
-            "infusing_table", () -> new InfusingTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)));
+    public static final DeferredBlock<InfusingTableBlock> INFUSING_TABLE = BLOCKS.registerBlock(
+            "infusing_table", (props) -> new InfusingTableBlock(props), BlockBehaviour.Properties.of().mapColor(MapColor.STONE));
 
 
     public static void register(IEventBus bus) {
