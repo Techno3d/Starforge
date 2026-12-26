@@ -1,11 +1,17 @@
 package com.github.techno3d.starforge.gems;
 
+import javax.annotation.Nullable;
+
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Gems represent enchant gems.
- * @param name Can be null. If provided, will be used to register an item for this gem. This is meant for custom gems.
+ * @param name If the name does not contain a namespace (if : not contained), then a new item should be created
  * @param infusedName The item name for the infused variant of the gem.
  * @param rarity The rarity of both the regular (if provided) and infused gem variants.
  * @param itemProps The item properities to be attached to both the regular (if provided) and infused gem variants
@@ -13,16 +19,18 @@ import net.minecraft.world.item.Rarity;
  * @param oreTags The block tags for the ore block to be registered. Will be ignored if oreBlockName is null
  */
 public enum Gems {
-    RUBY("ruby", "infused_ruby", Rarity.UNCOMMON, new Item.Properties(), "ruby_ore");
+    RUBY("ruby", "infused_ruby", Rarity.UNCOMMON, new Item.Properties(), "ruby_ore"),
+    DIAMOND("minecraft:diamond", "infused_diamond", Rarity.UNCOMMON, new Item.Properties(), null);
 
     private final String name;
     private final String infusedName;
     private final Rarity rarity;
     private final Item.Properties itemProps;
     private final String oreBlockName;
+    private DeferredItem<InfusedGemItem> itemRef;
 
     // `Name` and `oreBlockName` can be `null`
-    Gems(String name, String infusedName, Rarity rarity, Item.Properties props, String oreBlockName) {
+    Gems(String name, String infusedName, Rarity rarity, Item.Properties props, @Nullable String oreBlockName) {
         this.name = name;
         this.infusedName = infusedName;
         this.rarity = rarity;
@@ -48,5 +56,27 @@ public enum Gems {
 
     public String oreBlockName() {
         return oreBlockName;
+    }
+
+    public DeferredItem<InfusedGemItem> getInfusedGem() {
+        return itemRef;
+    }
+
+    public DeferredItem<Item> registerGem(DeferredRegister.Items item_registry) {
+        return item_registry.registerSimpleItem(regularName(), itemProps());
+    }
+
+    public DeferredItem<InfusedGemItem> registerInfusedGem(DeferredRegister.Items item_registry) {
+        itemRef = item_registry.registerItem(infusedName(), (props) -> new InfusedGemItem(props, this), itemProps()); 
+        return itemRef;
+    }
+
+    public static boolean isInfusedGem(Item item) {
+        for(Gems gem : Gems.values()) {
+            if(gem.itemRef != null && item.equals(gem.itemRef.get())) {
+                return true;
+            }
+        }
+        return false;
     }
 }

@@ -1,5 +1,6 @@
 package com.github.techno3d.starforge.menus;
 
+import com.github.techno3d.starforge.gems.Gems;
 import com.github.techno3d.starforge.registry.BlockRegistry;
 import com.github.techno3d.starforge.registry.ComponentsRegistry;
 import com.github.techno3d.starforge.registry.MenuRegistry;
@@ -75,8 +76,10 @@ public class InfusingTableMenu extends AbstractContainerMenu {
         if (player.experienceLevel < calcCost) return false;
         gem.set(ComponentsRegistry.INFUSION_LEVEL.get(), currentLevel + 1);
         gem.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
-
-
+        if(!Gems.isInfusedGem(gem.getItem())) {
+            ItemStack infusedGem = gem.transmuteCopy(Gems.RUBY.getInfusedGem().get());
+            gemSlot.setItem(0, infusedGem);
+        }
         player.giveExperienceLevels(-calcCost);
         return true;
     }

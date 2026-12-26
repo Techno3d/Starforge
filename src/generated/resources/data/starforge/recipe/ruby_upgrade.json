@@ -1,14 +1,11 @@
 {
-  "type": "minecraft:smithing_transform",
-  "addition": {
-    "item": "starforge:ruby"
-  },
+  "type": "starforge:infused_gem_smithing",
   "base": {
     "item": "minecraft:diamond_sword"
   },
-  "result": {
+  "gem": {
     "count": 1,
-    "id": "minecraft:diamond_sword"
+    "id": "starforge:infused_ruby"
   },
   "template": []
 }

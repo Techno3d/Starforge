@@ -10,7 +10,6 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
-import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 
@@ -22,7 +21,7 @@ public class StarforgeRecipieProvider extends RecipeProvider {
     @Override
     protected void buildRecipes(RecipeOutput output) {
         // Add your recipes here.
-        new SmithingTransformRecipeBuilder(Ingredient.of(Items.AIR), Ingredient.of(Items.DIAMOND_SWORD), Ingredient.of(ItemRegistry.RUBY), RecipeCategory.COMBAT, Items.DIAMOND_SWORD)
+        new InfusedGemSmithingBuilder(Ingredient.of(Items.AIR), Ingredient.of(Items.DIAMOND_SWORD), ItemRegistry.INFUSED_RUBY.get(), RecipeCategory.COMBAT)
             .unlocks("has_ruby", has(ItemRegistry.RUBY))
             .save(output, Starforge.MODID + ":ruby_upgrade");
     }

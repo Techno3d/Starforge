@@ -7,6 +7,7 @@ import com.github.techno3d.starforge.registry.BlockRegistry;
 import com.github.techno3d.starforge.registry.ComponentsRegistry;
 import com.github.techno3d.starforge.registry.ItemRegistry;
 import com.github.techno3d.starforge.registry.MenuRegistry;
+import com.github.techno3d.starforge.registry.RecipeSerializerRegistry;
 import com.mojang.logging.LogUtils;
 
 import net.neoforged.bus.api.IEventBus;
@@ -23,6 +24,7 @@ public class Starforge {
     public Starforge(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
         modEventBus.register(DataGen.class);
+        RecipeSerializerRegistry.register(modEventBus);
         // Register the Deferred Register to the mod event bus so blocks get registered
         BlockRegistry.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered
