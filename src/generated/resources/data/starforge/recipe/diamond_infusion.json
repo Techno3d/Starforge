@@ -1,9 +1,14 @@
 {
   "type": "starforge:gem_infusion",
   "category": "equipment",
-  "inputGem": {
-    "item": "minecraft:diamond"
-  },
+  "inputGem": [
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "starforge:infused_diamond"
+    }
+  ],
   "result": {
     "count": 1,
     "id": "starforge:infused_diamond"

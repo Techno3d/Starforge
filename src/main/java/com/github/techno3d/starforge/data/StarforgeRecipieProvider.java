@@ -11,7 +11,6 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -34,11 +33,11 @@ public class StarforgeRecipieProvider extends RecipeProvider {
             .unlocks("has_ruby", has(ItemRegistry.RUBY))
             .save(output, Starforge.MODID + ":ruby_upgrade_axe_sharpness");
 
-        new GemInfusionRecipeBuilder(Ingredient.of(Items.DIAMOND), Gems.DIAMOND.getInfusedGem().toStack(), RecipeCategory.MISC)
+        new GemInfusionRecipeBuilder(Ingredient.of(Items.DIAMOND, Gems.DIAMOND.getInfusedGem().get()), Gems.DIAMOND.getInfusedGem().toStack(), RecipeCategory.MISC)
             .unlocks("has_diamond", has(Items.DIAMOND))
             .save(output, Starforge.MODID + ":diamond_infusion");
 
-        new GemInfusionRecipeBuilder(Ingredient.of(ItemRegistry.RUBY), Gems.RUBY.getInfusedGem().toStack(), RecipeCategory.MISC)
+        new GemInfusionRecipeBuilder(Ingredient.of(ItemRegistry.RUBY, Gems.RUBY.getInfusedGem().get()), Gems.RUBY.getInfusedGem().toStack(), RecipeCategory.MISC)
             .unlocks("has_ruby", has(ItemRegistry.RUBY))
             .save(output, Starforge.MODID + ":ruby_infusion");
     }
