@@ -1,0 +1,11 @@
+{
+  "type": "starforge:gem_infusion",
+  "category": "equipment",
+  "inputGem": {
+    "item": "starforge:ruby"
+  },
+  "result": {
+    "count": 1,
+    "id": "starforge:infused_ruby"
+  }
+}
