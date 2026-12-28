@@ -106,7 +106,6 @@ public class InfusingTableMenu extends AbstractContainerMenu {
     @Override
     public boolean mayPlace(ItemStack stack) {
         List<RecipeHolder<GemInfusingRecipe>> infusion_recipes = level.getRecipeManager().getAllRecipesFor(RecipeRegistry.GEM_INFUSION_TYPE.get());
-        Starforge.LOGGER.debug("Length of recipe list: " + infusion_recipes.size());
         SingleRecipeInput input = new SingleRecipeInput(stack);
         for(int i = 0; i < infusion_recipes.size(); i++) {
             if(infusion_recipes.get(i).value().matches(input, level)) {
