@@ -2,7 +2,9 @@ package com.github.techno3d.starforge.gems;
 
 import javax.annotation.Nullable;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -31,6 +33,7 @@ public enum Gems {
     private final String oreBlockName;
     private final ResourceKey<Enchantment>[] enchants;
     private DeferredItem<InfusedGemItem> itemRef;
+    private DeferredItem<Item> regularItemRef;
 
     @SafeVarargs
     Gems(String name, String infusedName, Rarity rarity, Item.Properties props, @Nullable String oreBlockName, ResourceKey<Enchantment>... enchants) {
@@ -76,8 +79,19 @@ public enum Gems {
         return itemRef;
     }
 
+    public Item getGem() {
+        if (regularItemRef != null) {
+            return  regularItemRef.asItem();
+        }
+        else {
+            return BuiltInRegistries.ITEM.get(ResourceLocation.parse(name));
+        }
+    }
+
     public DeferredItem<Item> registerGem(DeferredRegister.Items item_registry) {
-        return item_registry.registerSimpleItem(regularName(), itemProps());
+        
+        regularItemRef = item_registry.registerSimpleItem(regularName(), itemProps());
+        return regularItemRef;
     }
 
     public DeferredItem<InfusedGemItem> registerInfusedGem(DeferredRegister.Items item_registry) {
