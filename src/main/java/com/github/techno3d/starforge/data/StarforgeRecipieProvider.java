@@ -33,12 +33,11 @@ public class StarforgeRecipieProvider extends RecipeProvider {
             .unlocks("has_ruby", has(ItemRegistry.RUBY))
             .save(output, Starforge.MODID + ":ruby_upgrade_axe_sharpness");
 
-        new GemInfusionRecipeBuilder(Ingredient.of(Items.DIAMOND, Gems.DIAMOND.getInfusedGem().get()), Gems.DIAMOND.getInfusedGem().toStack(), RecipeCategory.MISC)
-            .unlocks("has_diamond", has(Items.DIAMOND))
+        new GemInfusingRecipeBuilder(Ingredient.of(Items.DIAMOND), Gems.DIAMOND.getInfusedGem().toStack())
+            .unlockedBy("has_diamond", has(Items.DIAMOND))
             .save(output, Starforge.MODID + ":diamond_infusion");
-
-        new GemInfusionRecipeBuilder(Ingredient.of(ItemRegistry.RUBY, Gems.RUBY.getInfusedGem().get()), Gems.RUBY.getInfusedGem().toStack(), RecipeCategory.MISC)
-            .unlocks("has_ruby", has(ItemRegistry.RUBY))
+        new GemInfusingRecipeBuilder(Ingredient.of(ItemRegistry.RUBY), Gems.RUBY.getInfusedGem().toStack())
+            .unlockedBy("has_ruby", has(ItemRegistry.RUBY))
             .save(output, Starforge.MODID + ":ruby_infusion");
     }
 }

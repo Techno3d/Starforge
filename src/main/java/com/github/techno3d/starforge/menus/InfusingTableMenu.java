@@ -1,11 +1,14 @@
 package com.github.techno3d.starforge.menus;
 
-import com.github.techno3d.starforge.gems.Gems;
-import com.github.techno3d.starforge.registry.BlockRegistry;
-import com.github.techno3d.starforge.registry.ComponentsRegistry;
-import com.github.techno3d.starforge.registry.MenuRegistry;
+import java.util.List;
+import java.util.Optional;
 
-import net.minecraft.core.component.DataComponents;
+import com.github.techno3d.starforge.Starforge;
+import com.github.techno3d.starforge.data.GemInfusingRecipe;
+import com.github.techno3d.starforge.registry.BlockRegistry;
+import com.github.techno3d.starforge.registry.MenuRegistry;
+import com.github.techno3d.starforge.registry.RecipeRegistry;
+
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -14,16 +17,20 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.common.Tags;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.level.Level;
 
 public class InfusingTableMenu extends AbstractContainerMenu {
-    SimpleContainer gemSlot = new SimpleContainer(1);
-    ContainerLevelAccess cla;
+    private SimpleContainer gemSlot = new SimpleContainer(1);
+    private ContainerLevelAccess cla;
+    private final Level level;
 
     public InfusingTableMenu(int id, Inventory playerInventory, ContainerLevelAccess access) {
         super(MenuRegistry.InfusingTableSuplier.get(), id);
         cla = access;
-        addSlot(new GemSlot(gemSlot, 0, 80, 35));
+        this.level = playerInventory.player.level();
+        addSlot(new GemSlot(gemSlot, 0, 80, 35, this.level));
         // this is cursed
         // extract this for other menus
         // draw inventory
@@ -71,15 +78,16 @@ public class InfusingTableMenu extends AbstractContainerMenu {
         if (id != 0) return  false;
         if (gemSlot.isEmpty()) return false;
         ItemStack gem = gemSlot.getItem(0);
-        int currentLevel = gem.getOrDefault(ComponentsRegistry.INFUSION_LEVEL.get(), 0);
-        int calcCost = currentLevel + 1;
+        SingleRecipeInput input = new SingleRecipeInput(gem);
+        List<RecipeHolder<GemInfusingRecipe>> infusion_recipes = level.getRecipeManager().getAllRecipesFor(RecipeRegistry.GEM_INFUSION_TYPE.get());
+        Optional<RecipeHolder<GemInfusingRecipe>> candidateRecipe = infusion_recipes.stream().filter(
+            (elem) -> elem.value().matches(input, level)
+        ).findFirst();
+        if(candidateRecipe.isEmpty()) return false;
+        GemInfusingRecipe selectedRecipe = candidateRecipe.get().value();
+        int calcCost = selectedRecipe.levelCost(gem);
         if (player.experienceLevel < calcCost) return false;
-        gem.set(ComponentsRegistry.INFUSION_LEVEL.get(), currentLevel + 1);
-        gem.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
-        if(!Gems.isInfusedGem(gem.getItem())) {
-            ItemStack infusedGem = gem.transmuteCopy(Gems.RUBY.getInfusedGem().get());
-            gemSlot.setItem(0, infusedGem);
-        }
+        gemSlot.setItem(0, selectedRecipe.assemble(input, player.registryAccess()));
         player.giveExperienceLevels(-calcCost);
         return true;
     }
@@ -88,20 +96,28 @@ public class InfusingTableMenu extends AbstractContainerMenu {
     
 }
  class GemSlot extends Slot {
+    private final Level level;
 
-    public GemSlot(Container container, int slot, int x, int y) {
+    public GemSlot(Container container, int slot, int x, int y, Level level) {
         super(container, slot, x, y);
+        this.level = level;
     }
 
     @Override
     public boolean mayPlace(ItemStack stack) {
-        return stack.is(Tags.Items.GEMS);
+        List<RecipeHolder<GemInfusingRecipe>> infusion_recipes = level.getRecipeManager().getAllRecipesFor(RecipeRegistry.GEM_INFUSION_TYPE.get());
+        Starforge.LOGGER.debug("Length of recipe list: " + infusion_recipes.size());
+        SingleRecipeInput input = new SingleRecipeInput(stack);
+        for(int i = 0; i < infusion_recipes.size(); i++) {
+            if(infusion_recipes.get(i).value().matches(input, level)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
     public int getMaxStackSize() {
         return 1;
     }
-    
-
 }

@@ -8,11 +8,12 @@ import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.critereon.RecipeUnlockedTrigger;
+import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 
 /*
@@ -20,21 +21,14 @@ import net.minecraft.world.item.crafting.Ingredient;
  * Basically just took that code, but the recipe uses ItemStacks so we can attach additional enchants on top of what was there previously
  */
 
-public class GemInfusionRecipeBuilder {
+public class GemInfusingRecipeBuilder implements RecipeBuilder {
     private final Ingredient inputGem;
     private final ItemStack result;
-    private final RecipeCategory category;
     private final Map<String, Criterion<?>> criteria = new LinkedHashMap<>();
 
-    public GemInfusionRecipeBuilder(Ingredient inputGem, ItemStack result, RecipeCategory category) {
+    public GemInfusingRecipeBuilder(Ingredient inputGem, ItemStack result) {
         this.inputGem = inputGem;
         this.result = result;
-        this.category = category;
-    }
-
-    public GemInfusionRecipeBuilder unlocks(String key, Criterion<?> criterion) {
-        this.criteria.put(key, criterion);
-        return this;
     }
 
     public void save(RecipeOutput recipeOutput, String recipeId) {
@@ -48,13 +42,29 @@ public class GemInfusionRecipeBuilder {
             .rewards(AdvancementRewards.Builder.recipe(recipeId))
             .requirements(AdvancementRequirements.Strategy.OR);
         this.criteria.forEach(advancement$builder::addCriterion);
-        GemInfusionRecipe gemInfusionRecipe = new GemInfusionRecipe(inputGem, result, CraftingBookCategory.EQUIPMENT);
-        recipeOutput.accept(recipeId, gemInfusionRecipe, advancement$builder.build(recipeId.withPrefix("recipes/" + this.category.getFolderName() + "/")));
+        GemInfusingRecipe gemInfusionRecipe = new GemInfusingRecipe(inputGem, result);
+        recipeOutput.accept(recipeId, gemInfusionRecipe, advancement$builder.build(recipeId.withPrefix("recipes/" + RecipeCategory.TOOLS.getFolderName() + "/")));
     }
 
     private void ensureValid(ResourceLocation location) {
         if (this.criteria.isEmpty()) {
             throw new IllegalStateException("No way of obtaining recipe " + location);
         }
+    }
+
+    @Override
+    public Item getResult() {
+        return result.getItem();
+    }
+
+    @Override
+    public RecipeBuilder group(String arg0) {
+        return this;
+    }
+
+    @Override
+    public RecipeBuilder unlockedBy(String name, Criterion<?> criterion) {
+        this.criteria.put(name, criterion);
+        return this;
     }
 }

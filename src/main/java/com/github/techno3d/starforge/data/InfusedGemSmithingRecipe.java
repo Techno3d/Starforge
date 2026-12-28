@@ -8,7 +8,7 @@ import com.github.techno3d.starforge.Starforge;
 import com.github.techno3d.starforge.gems.Gems;
 import com.github.techno3d.starforge.gems.InfusedGemItem;
 import com.github.techno3d.starforge.registry.ComponentsRegistry;
-import com.github.techno3d.starforge.registry.RecipeSerializerRegistry;
+import com.github.techno3d.starforge.registry.RecipeRegistry;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -90,7 +90,7 @@ public class InfusedGemSmithingRecipe implements SmithingRecipe {
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return RecipeSerializerRegistry.INFUSED_GEM_SMITHING.get();
+        return RecipeRegistry.INFUSED_GEM_SMITHING.get();
     }
 
     @Override
@@ -139,15 +139,10 @@ public class InfusedGemSmithingRecipe implements SmithingRecipe {
         }
 
         private static InfusedGemSmithingRecipe fromNetwork(RegistryFriendlyByteBuf buffer) {
-            Starforge.LOGGER.warn("HELP ME");
             Ingredient ingredient = Ingredient.CONTENTS_STREAM_CODEC.decode(buffer);
-            Starforge.LOGGER.warn("Starforge - 1");
             Ingredient ingredient1 = Ingredient.CONTENTS_STREAM_CODEC.decode(buffer);
-            Starforge.LOGGER.warn("Starforge - 2");
             ItemStack gem = ItemStack.STREAM_CODEC.decode(buffer);
-            Starforge.LOGGER.warn("Starforge - 3");
             Optional<ResourceLocation> override_loc = OPT_RESOURCE_LOCATION_STREAM_CODEC.decode(buffer);
-            Starforge.LOGGER.warn("Starforge - 4");
             return new InfusedGemSmithingRecipe(ingredient, ingredient1, (InfusedGemItem)gem.getItem(), override_loc);
         }
 
