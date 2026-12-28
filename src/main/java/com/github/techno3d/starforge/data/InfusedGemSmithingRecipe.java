@@ -79,7 +79,6 @@ public class InfusedGemSmithingRecipe implements SmithingRecipe {
         } else {
             itemstack.enchant(registries.holderOrThrow(ResourceKey.create(Registries.ENCHANTMENT, override.get())), infusion_level);
         }
-        Starforge.LOGGER.debug("hi");
         return itemstack;
     }
 

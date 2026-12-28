@@ -45,7 +45,6 @@ public class GemInfusingRecipe implements Recipe<SingleRecipeInput> {
     @Override
     public boolean matches(SingleRecipeInput input, Level level) {
         ItemStack gem = input.getItem(0);
-        Starforge.LOGGER.debug("Matching gem with: " + gem.getDisplayName().getString());
         return inputGem.test(gem);
     }
 
