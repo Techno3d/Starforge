@@ -1,0 +1,10 @@
+{
+  "type": "starforge:gem_infusing",
+  "inputGem": {
+    "item": "starforge:ruby"
+  },
+  "result": {
+    "count": 1,
+    "id": "starforge:infused_ruby"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "starforge:gem_infusing",
+  "inputGem": {
+    "item": "minecraft:diamond"
+  },
+  "result": {
+    "count": 1,
+    "id": "starforge:infused_diamond"
+  }
+}

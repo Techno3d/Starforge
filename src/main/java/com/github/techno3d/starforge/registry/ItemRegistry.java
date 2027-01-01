@@ -2,7 +2,6 @@ package com.github.techno3d.starforge.registry;
 
 
 import com.github.techno3d.starforge.Starforge;
-import com.github.techno3d.starforge.gems.GemItem;
 import com.github.techno3d.starforge.gems.Gems;
 import com.github.techno3d.starforge.gems.InfusedGemItem;
 
@@ -10,6 +9,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -24,9 +24,11 @@ public class ItemRegistry {
     // Creates a new BlockItem with the id "starforge:example_block"
     public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("example_block", BlockRegistry.EXAMPLE_BLOCK);
 
-    public static final DeferredItem<GemItem> RUBY = ITEMS.registerItem(Gems.RUBY.regularName(), (props) -> new GemItem(props, Gems.RUBY), Gems.RUBY.itemProps());
-    public static final DeferredItem<InfusedGemItem> INFUSED_RUBY = ITEMS.registerItem(Gems.RUBY.infusedName(), (props) -> new InfusedGemItem(props, Gems.RUBY), Gems.RUBY.itemProps());
+    public static final DeferredItem<Item> RUBY = Gems.RUBY.registerGem(ITEMS);
+    public static final DeferredItem<InfusedGemItem> INFUSED_RUBY = Gems.RUBY.registerInfusedGem(ITEMS);
     public static final DeferredItem<BlockItem> RUBY_ORE = ITEMS.registerSimpleBlockItem(BlockRegistry.RUBY_ORE);
+
+    public static final DeferredItem<InfusedGemItem> INFUSED_DIAMOND = Gems.DIAMOND.registerInfusedGem(ITEMS);
 
     public static final DeferredItem<BlockItem> INFUSING_TABLE_ITEM = ITEMS.registerSimpleBlockItem("infusing_table", BlockRegistry.INFUSING_TABLE);
 
